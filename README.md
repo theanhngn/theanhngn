@@ -33,7 +33,7 @@ Table 4 measures the effect of adding the penalty to a sparse baseline, averaged
 
 </details>
 
-The ablations measured average accuracy. I wanted to follow the same image across tasks and see which votes changed its prediction.
+The ablations measured average accuracy. I wanted to follow individual images across tasks and see how a change in expert selection affected each prediction.
 
 ## What would the sixth expert have done?
 
@@ -43,7 +43,9 @@ Replaying the five slots an image had selected earlier revealed something I woul
 
 There was a catch. A random route kept just one of the five current slots on average. Historical replay kept about three and a half. Keeping those exact shared slots and filling the rest at random reproduced about 90% of the repairs. [Which slots mattered?](https://github.com/theanhngn/routing-diagnostics/blob/main/research_notes.md)
 
-Could I choose when to intervene on a new image without its history? In a small transformer trained from scratch, swapping near ties in one head at a time recovered none of the forgotten predictions. The gap at the cutoff alone gave me little to work with.
+Could I tell when to intervene without an image’s history? In a small transformer, swapping near ties initially repaired nothing. Then I noticed where the threshold spent its budget. The head with 13 of the 17 possible repairs received just 32 of 1,720 swaps.
+
+That reminded me of the score ranges I had to account for in SMoPE. [Calibrating each head](https://github.com/theanhngn/routing-diagnostics/blob/main/calibration.md) helped me separate two questions. When is the router unsure which expert to select? When would that choice actually change the answer?
 
 ## When should a system ask for more evidence?
 
