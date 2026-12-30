@@ -53,3 +53,8 @@ That reminded me of the score ranges I had to account for in SMoPE. [Calibrating
 - [Temporal evaluation](https://github.com/theanhngn/temporal-evaluation) · A sensor reading may arrive late and change again tomorrow. How much of a forecast's apparent accuracy survives when we replay what was available at the time?
 
 Both studies use simulated data. The routing experiment uses public digits data and is separate from the SMoPE paper.
+
+## Earlier coursework
+
+- **Lab scheduling.** I helped write objective functions and tests for a team project that used evolutionary search to balance lab coverage, workload and teaching assistants’ preferences.
+- **Boston transit coverage.** Our team used word clouds to see which terms dominated individual articles about the MBTA and a Sankey diagram to trace the words they shared.
