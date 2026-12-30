@@ -33,13 +33,17 @@ Table 4 measures the effect of adding the penalty to a sparse baseline, averaged
 
 </details>
 
+The ablations measured average accuracy. I wanted to follow the same image across tasks and see which votes changed its prediction.
+
 ## What would the sixth expert have done?
 
 In [routing-diagnostics](https://github.com/theanhngn/routing-diagnostics), I explored a smaller version of this question with a single sparse memory on handwritten digits. Swapping the fifth slot for the sixth repaired about 2% of forgotten predictions. It also broke enough correct predictions to leave accuracy almost unchanged.
 
 Replaying the five slots an image had selected earlier revealed something I would have missed by counting repairs alone. Historical and random routes each recovered about 13% of forgotten predictions. Among predictions the model had kept right, replay broke 1.3% and random routing broke 58%. [Inspect individual cases](https://github.com/theanhngn/routing-diagnostics/blob/main/demo.ipynb).
 
-The harder question is whether I can tell when to intervene on a new image, before I see its label or have any history to replay.
+There was a catch. A random route kept just one of the five current slots on average. Historical replay kept about three and a half. Keeping those exact shared slots and filling the rest at random reproduced about 90% of the repairs. [Which slots mattered?](https://github.com/theanhngn/routing-diagnostics/blob/main/research_notes.md)
+
+Could I choose when to intervene on a new image without its history? In a small transformer trained from scratch, swapping near ties in one head at a time recovered none of the forgotten predictions. The gap at the cutoff alone gave me little to work with.
 
 ## When should a system ask for more evidence?
 
