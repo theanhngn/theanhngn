@@ -35,6 +35,15 @@ Table 4 measures the effect of adding the penalty to a sparse baseline, averaged
 
 ## What would the sixth expert have done?
 
-Two experts can score almost identically and fall on opposite sides of the cutoff. I'd like to freeze the model and replace the fifth-ranked expert with the sixth in one head. I'd count both the mistakes that swap repairs and the correct predictions it spoils.
+In [routing-diagnostics](https://github.com/theanhngn/routing-diagnostics), I explored a smaller version of this question with a single sparse memory on handwritten digits. Swapping the fifth slot for the sixth repaired about 2% of forgotten predictions. It also broke enough correct predictions to leave accuracy almost unchanged.
 
-The harder question is whether I can tell when to make that swap before I see the label.
+Replaying the five slots an image had selected earlier revealed something I would have missed by counting repairs alone. Historical and random routes each recovered about 13% of forgotten predictions. Among predictions the model had kept right, replay broke 1.3% and random routing broke 58%. [Inspect individual cases](https://github.com/theanhngn/routing-diagnostics/blob/main/demo.ipynb).
+
+The harder question is whether I can tell when to intervene on a new image, before I see its label or have any history to replay.
+
+## When should a system ask for more evidence?
+
+- [Evidence acquisition](https://github.com/theanhngn/evidence-acquisition) · A lookup can settle a question or come back empty. What happens to a learned policy when the cue it relies on becomes misleading?
+- [Temporal evaluation](https://github.com/theanhngn/temporal-evaluation) · A sensor reading may arrive late and change again tomorrow. How much of a forecast's apparent accuracy survives when we replay what was available at the time?
+
+Both studies use simulated data. The routing experiment uses public digits data and is separate from the SMoPE paper.
