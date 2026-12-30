@@ -45,7 +45,7 @@ There was a catch. A random route kept just one of the five current slots on ave
 
 Could I tell when to intervene without an image’s history? In a small transformer, swapping near ties initially repaired nothing. Then I noticed where the threshold spent its budget. The head with 13 of the 17 possible repairs received just 32 of 1,720 swaps.
 
-That reminded me of the score ranges I had to account for in SMoPE. [Calibrating each head](https://github.com/theanhngn/routing-diagnostics/blob/main/calibration.md) helped me separate two questions. When is the router unsure which expert to select? When would that choice actually change the answer?
+That reminded me of the score ranges I had to account for in SMoPE. [Calibrating each head](https://github.com/theanhngn/routing-diagnostics/blob/main/calibration.md) changed where I spent the swaps. To find images whose predictions might change, I had better luck looking at how close the top two classes were. That led me to mistakes I could fix and correct answers I could spoil. [How often could a different route help](https://github.com/theanhngn/routing-diagnostics/blob/main/recovery.md), and could I tell before making the swap?
 
 ## When should a system ask for more evidence?
 
